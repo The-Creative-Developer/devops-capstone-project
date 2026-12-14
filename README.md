@@ -22,6 +22,26 @@ Tekton CD pipeline.
 
 Account fields: `id`, `name`, `email`, `address`, `phone_number` (optional), `date_joined`.
 
+## Web interface
+
+`/ui` serves **Accounts Desk**: dashboard with clickable charts and live response times; account management with
+filters, bulk delete, undo, per-account history and CSV import/export; an API explorer; security header check;
+delivery overview; activity log; user management and password change. Press `⌘K` / `Ctrl K` to search and jump
+anywhere, `?` for shortcuts, or `t` for a guided tour.
+
+```bash
+AUTH_REQUIRED=true FORCE_HTTPS=false DATABASE_URI=sqlite:////tmp/accounts.db gunicorn --bind 127.0.0.1:8080 service:app
+# then open http://localhost:8080/ui and create the first admin
+```
+
+| Setting | Default | Effect |
+|---|---|---|
+| `AUTH_REQUIRED` | `false` | When `true`, `/accounts` needs a signed-in user. Viewers read; admins also change. |
+| `FORCE_HTTPS` | `true` | Set `false` only for local HTTP. |
+| `SECRET_KEY` | random per start | Set it to keep sessions across restarts or when running several workers. |
+
+Until the first admin exists, anyone who can reach the page can create it, so set that up before exposing the service.
+
 ## Project layout
 
 ```
